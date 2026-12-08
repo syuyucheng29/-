@@ -175,6 +175,106 @@ body{background:#18181b;color:#e8e8ea;font:14px/1.5 "Noto Sans TC","Microsoft Jh
 .skin-focus .card .btn{background:#FBF8F0;border:2.5px solid #1d1d1f;border-radius:255px 15px 225px 15px/15px 225px 15px 255px}
 .skin-focus .card .btn.primary{background:#F4D35E}
 .skin-focus .yarrow{cursor:pointer}
+/* ---- 師傅判語條 ---- */
+.skin-focus .f-by{font-size:15px;color:#C8321E;writing-mode:vertical-rl;letter-spacing:2px;border-left:2px solid #C8321E;padding-left:3px;line-height:1}
+.skin-focus .fb{position:relative;width:44px;height:46px;border:2px solid #1d1d1f;color:#1d1d1f;font-size:18px;background:#FFFEF8;cursor:pointer;display:grid;place-items:center}
+.skin-focus .fb .fg{position:relative;z-index:1}
+.skin-focus .fb .fg{transform:translate(-6px,-6px)}
+.skin-focus .fb .bm{position:absolute;right:-12px;bottom:-12px;width:40px;height:40px;pointer-events:none;z-index:2}
+.skin-focus .fb.pass,.skin-focus .fb.pend{color:#1d1d1f;font-family:inherit;font-size:18px;border-style:solid}
+.skin-focus .fb.onDesk{background:linear-gradient(transparent 55%,#F4D35E 55%,#F4D35E 92%,transparent 92%),#FFFEF8}
+.skin-focus .fb:hover{transform:translateY(-2px)}
+.skin-focus .fb.stampIn .bm{animation:bmIn .45s ease-out}
+@keyframes bmIn{0%{opacity:0;transform:scale(1.6) rotate(-14deg)}60%{opacity:1;transform:scale(.92)}100%{transform:none}}
+.skin-focus .f-n{font-family:"LXGW WenKai TC",serif;font-size:34px;color:#C8321E}
+/* ---- 手帳 ---- */
+.skin-focus .f-keys{left:300px}
+.nb-cover{position:absolute;left:46px;bottom:56px;width:190px;height:236px;z-index:7;cursor:pointer;transform:rotate(-3deg);transition:transform .15s}
+.nb-cover:hover,.nb-cover.hot{transform:rotate(-1deg) translateY(-4px)}
+.nb-cover.hot .nb-book{box-shadow:0 0 0 6px #F4D35E,4px 10px 18px #0004,inset 10px 0 0 #2f4a3a}
+.nb-cover .nb-book{position:absolute;inset:0;background:#3F5E4A;border-radius:6px 14px 14px 6px;box-shadow:4px 10px 18px #0004,inset 10px 0 0 #2f4a3a;padding:26px 18px 0 28px;color:#F6EFD8}
+.nb-cover .nb-label{background:#F6EFD8;color:#1d1d1f;padding:10px 8px;text-align:center;border-radius:2px;font-size:22px;line-height:1.3;transform:rotate(1deg)}
+.nb-cover .nb-label small{display:block;font-size:14px;color:#6a6560}
+.nb-cover .nb-band{position:absolute;right:30px;top:0;bottom:0;width:12px;background:#C8321E;opacity:.85}
+.nb-cover .nb-count{position:absolute;left:28px;bottom:16px;font-size:15px;color:#F6EFD8cc}
+.nb-cover kbd{color:#F6EFD8}
+.nb-tabs{position:absolute;left:100%;top:22px;display:flex;flex-direction:column;gap:6px}
+.nb-tab{display:block;border:0;padding:8px 10px 8px 12px;font:inherit;font-size:18px;line-height:1;color:#1d1d1f;border-radius:0 8px 8px 0;box-shadow:2px 2px 4px #0003;cursor:pointer;writing-mode:vertical-rl;letter-spacing:3px}
+.nb-tab:hover,.nb-tab.on{padding-left:20px}
+.nb-tab.bump{animation:tabBump .6s ease-out}
+@keyframes tabBump{30%{padding-left:30px;filter:brightness(1.12)}}
+.nb-tab.fresh{animation:tabNew .9s ease-out}
+@keyframes tabNew{0%{opacity:0;transform:translateX(-30px)}100%{opacity:1}}
+.nb-open{position:absolute;left:46px;bottom:56px;width:1180px;height:800px;z-index:7;display:none}
+.list-open .nb-open{display:block}
+.list-open .nb-cover{display:none}
+.nb-spread{position:absolute;inset:0;background:#3F5E4A;border-radius:10px;box-shadow:5px 14px 30px #0005;padding:14px}
+.nb-pages{position:absolute;inset:14px;display:grid;grid-template-columns:1fr;background:#FFFEF8;border-radius:3px;background-image:repeating-linear-gradient(transparent 0 33px,#C9DCEB 33px 34px);background-position:0 70px}
+.nb-pages::after{content:"";position:absolute;left:0;top:0;bottom:0;width:26px;background:linear-gradient(90deg,#0000002a,transparent)}
+.nb-page{padding:24px 40px 56px 52px;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:12px}
+.nb-page h3{font-size:32px;display:flex;align-items:baseline;gap:12px}
+.nb-page h3 small{font-size:15px;color:#6a6560;font-weight:400}
+.nb-open .nb-tabs{top:40px}
+.nb-open .nb-tab{font-size:20px;padding:12px 12px 12px 14px}
+.nb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 22px;align-content:start;overflow-y:auto;padding:6px 6px 10px 14px;margin:0 -6px 0 -14px}
+.nb-thumb{position:relative;display:grid;grid-template-columns:44px 46px 1fr;align-items:center;gap:12px;min-height:72px;background:#FFFDF2;border:1.5px solid #1d1d1f22;box-shadow:1px 3px 6px #0002;padding:10px 12px;cursor:grab;touch-action:none;user-select:none;transform:rotate(var(--r,0deg))}
+.nb-thumb:hover{box-shadow:2px 6px 12px #0003;transform:rotate(var(--r,0deg)) translateY(-2px)}
+.nb-thumb .tg{font-size:28px;width:46px;height:46px;display:grid;place-items:center;border:2px solid #2E5AAC;color:#2E5AAC;border-radius:4px 8px 3px 7px}
+.nb-thumb b{font-size:24px;display:block;line-height:1.25}
+.nb-thumb .mk{width:44px;height:44px;display:block}
+.nb-thumb .mk .bm{width:52px;height:52px;margin:-4px;transform:rotate(-6deg);display:block}
+.nb-thumb.away .tg,.nb-thumb.away b{opacity:.45}
+.nb-thumb.away{cursor:pointer;background:none;box-shadow:none;border:2px dashed #2E5AAC88}
+.nb-hint{font-size:16px;color:#2E5AAC;line-height:1.5}
+.nb-access{font-size:16px;color:#C8321E;line-height:1.5}
+.nb-access.ok{color:#2F7D4F}
+.nb-close{position:absolute;right:26px;bottom:20px;background:none;border:0;font:inherit;font-size:16px;text-decoration:underline;cursor:pointer;z-index:2}
+/* ---- 桌上的筆記 ---- */
+.f-notes{position:absolute;inset:0;pointer-events:none;z-index:8}
+.note{position:absolute;left:0;top:0;width:430px;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;transform-origin:50% 40%}
+.note.drag{cursor:grabbing}
+.note .np{position:relative;background:#FFFDF2;padding:22px 22px 16px 30px;box-shadow:3px 8px 16px #0003;background-image:linear-gradient(90deg,transparent 18px,#E8A0A0 18px,#E8A0A0 19.5px,transparent 19.5px),repeating-linear-gradient(transparent 0 29px,#D3E2EE 29px 30px);background-position:0 0,0 54px;clip-path:polygon(0 4px,4% 0,9% 3px,15% 0,22% 4px,30% 1px,38% 4px,46% 0,55% 3px,63% 0,71% 4px,79% 1px,87% 4px,94% 0,100% 3px,100% 100%,0 100%)}
+.note.drag .np{box-shadow:8px 18px 28px #0004}
+.note .tape{position:absolute;left:50%;top:-12px;width:110px;height:28px;transform:translateX(-50%) rotate(-3deg);opacity:.8;z-index:2}
+.note .nh{display:flex;align-items:center;gap:10px}
+.note .nh .tg{font-size:24px;width:38px;height:38px;display:grid;place-items:center;border:2px solid #2E5AAC;color:#2E5AAC;border-radius:4px 8px 3px 7px}
+.note .nh b{font-size:25px}
+.note .nh .room{font-size:14px;padding:1px 8px;border-radius:10px;color:#1d1d1f}
+.note .nv{flex:none;width:46px;height:46px;margin:-4px 0 -4px -6px;transform:rotate(-6deg)}
+.note .nv .bm{width:54px;height:54px;margin:-4px;display:block}
+.note .nv[data-v="pend"]{display:none}
+.note .fig{display:block;width:100%;height:auto;margin:8px 0 4px}
+.note ul{margin:0;padding:0 0 0 2px;list-style:none;color:#2E5AAC;font-size:18px;line-height:30px}
+.note ul li::before{content:"・"}
+.note .say{font-size:16px;color:#1d1d1f;line-height:30px;opacity:.85}
+.note .foot{display:flex;justify-content:space-between;font-size:13px;color:#2E5AACaa;margin-top:2px}
+.note .doo{position:absolute;pointer-events:none}
+.note.filing{transition:transform .38s cubic-bezier(.5,0,.8,.4),opacity .38s}
+.note.filing .np{box-shadow:none}
+.note.hot .np{outline:3px solid #F4D35E;outline-offset:3px}
+/* ---- 師傅講課 ---- */
+.f-lecture{position:absolute;inset:0;z-index:40;display:none;place-items:center;background:#E9E4D8dd}
+.lecturing .f-lecture{display:grid}
+.lec{width:1240px;background:#FBF8F0;box-shadow:6px 16px 40px #0004;display:grid;grid-template-columns:420px 1fr;gap:34px;padding:40px 46px 34px;position:relative;transform:rotate(-.3deg)}
+.lec .kick{font-size:18px;color:#C8321E;letter-spacing:2px}
+.lec h2{font-size:42px;margin:4px 0 14px}
+.lec .who{display:flex;gap:16px;align-items:flex-start}
+.lec .seal{flex:0 0 auto;width:74px;height:74px;border:4px solid #C8321E;color:#C8321E;border-radius:10px;display:grid;place-items:center;font-size:40px;font-weight:700;transform:rotate(-6deg)}
+.lec .bub{position:relative;background:#fff;border:2px solid #1d1d1f;border-radius:18px 22px 16px 20px;padding:16px 20px;font-size:21px;line-height:1.75}
+.lec .bub::before{content:"";position:absolute;left:-12px;top:22px;border:10px solid transparent;border-right-color:#1d1d1f;border-left:0}
+.lec .board{background:#FFFDF2;border:2px solid #1d1d1f22;padding:18px 22px;position:relative;background-image:repeating-linear-gradient(transparent 0 33px,#D3E2EE 33px 34px)}
+.lec .board .cap{font-size:16px;color:#2E5AAC}
+.lec .board svg{width:100%;height:auto;display:block}
+.lec .board svg .dr{stroke-dasharray:900;stroke-dashoffset:900;animation:drw 1.6s ease-out forwards}
+@keyframes drw{to{stroke-dashoffset:0}}
+.lec .btns{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.lec .dots{display:flex;gap:8px}
+.lec .dots i{width:12px;height:12px;border-radius:50%;border:2px solid #C8321E}
+.lec .dots i.on{background:#C8321E}
+.lec .btn{font:inherit;font-size:21px;padding:10px 26px;cursor:pointer;background:#FBF8F0;border:2.5px solid #1d1d1f;border-radius:255px 15px 225px 15px/15px 225px 15px 255px;color:#1d1d1f}
+.lec .btn.primary{background:#F4D35E}
+.lec .btn.ghost{border-color:transparent;text-decoration:underline;font-size:18px}
+.fly{position:absolute;z-index:45;width:200px;height:150px;background:#FFFDF2;box-shadow:3px 8px 16px #0003;pointer-events:none;transition:transform .7s cubic-bezier(.4,0,.7,1),opacity .7s;display:grid;place-items:center;font-size:44px;color:#2E5AAC}
 </style>
 </head>
 <body>
@@ -379,15 +479,16 @@ SKINS.focus={label:'專注手繪',free:true,desc:'新介面・專注手繪（依
   pen:SKETCH.pen,
   defs:SKETCH.defs+`<pattern id="fpGrid" width="30" height="30" patternUnits="userSpaceOnUse"><rect width="30" height="30" fill="#FBF8F0"/><path d="M30 0V30H0" fill="none" stroke="#d7e3ee" stroke-width="1"/></pattern><pattern id="tpA" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="20" height="20" fill="#F7D3DC"/><rect width="10" height="20" fill="#F2B8C6"/></pattern><pattern id="tpB" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#9FD3D0"/><circle cx="7" cy="7" r="3" fill="#ffffff99"/></pattern>`,
   layout:()=>`<div class="desk"></div><div class="slot-board" data-slot="board"></div>${MODE()}
-   <div class="f-head"><b>廚居有序</b><div class="f-boxes" data-slot="goalicons"></div><span class="f-n"><span data-slot="passed"></span><small>/9</small></span><button class="f-chip" data-act="list">清單 <kbd>H</kbd></button></div>
-   <div class="f-list"><h2><span>檢核清單</span><span class="count" data-slot="count"></span></h2><div data-slot="goals"></div><div class="access" data-slot="access"></div><button class="f-x" data-act="list">收起 <kbd>H</kbd></button></div>
+   <div class="f-head"><b>廚居有序</b><span class="f-by">師傅批</span><div class="f-boxes" data-slot="goalicons"></div><span class="f-n"><span data-slot="passed"></span><small>/9</small></span></div>
+   <div class="nb-cover" data-nb="open"></div><div class="nb-open"></div>
+   <div class="f-notes"></div><div class="f-lecture"></div>
    <button class="f-menu-btn" data-act="menu">≡ 工具 <kbd>M</kbd></button>
-   <div class="f-menu"><div class="mg"><small>編輯</small>${MI('undo','↶ 復原','Ctrl Z')}${MI('openings','門窗模式','D')}${MI('retrieveAll','屋外家具搬回原位','B')}${MI('storeAll','全部丟出屋外','')}${MI('reset','擦掉重擺','')}</div><div class="mg"><small>幫助</small>${MI('intro','看規則','?')}${MI('solution','參考解','')}</div><div class="mg"><small>顯示</small><div class="opts">${OPTS()}<button class="opt" data-opt="notes">紅筆批註</button></div></div></div>
+   <div class="f-menu"><div class="mg"><small>編輯</small>${MI('undo','↶ 復原','Ctrl Z')}${MI('openings','門窗模式','D')}${MI('retrieveAll','屋外家具搬回原位','B')}${MI('storeAll','全部丟出屋外','')}${MI('reset','擦掉重擺','')}</div><div class="mg"><small>筆記</small>${MI('fileAll','桌上筆記全部收回','Esc')}${MI('resetNotes','重設筆記・重聽本關講課','')}</div><div class="mg"><small>幫助</small>${MI('intro','看規則','?')}${MI('solution','參考解','')}</div><div class="mg"><small>顯示</small><div class="opts">${OPTS()}<button class="opt" data-opt="notes">紅筆批註</button></div></div></div>
    <button class="f-stamp" data-act="verify">驗收<small>Enter</small></button>
    <div class="f-keys">拖曳＝移動　右鍵／R／滾輪＝旋轉　Delete＝丟出屋外　Ctrl+Z＝復原　家具可以甩出圖紙</div>
    <div class="toast" data-slot="toast"></div>`,
   goal:g=>`<div class="goal${gcls(g)}" data-goal="${g.id}"><div class="g-row"><span class="g-box"></span><span class="g-title">${g.title}</span><span class="g-st">${g.pass?'OK':g.pend?'在屋外':'待改'}</span></div><div class="g-hint">${g.hint}</div></div>`,
-  goalIcon:g=>`<button class="fb${gcls(g)}" data-goal="${g.id}" title="${g.title}">${g.pass?'✓':g.glyph}</button>`,
+  goalIcon:g=>`<button class="fb${gcls(g)}${nb.out[g.id]?' onDesk':''}" data-goal="${g.id}" title="${g.title}：${g.pass?'師傅點頭':g.pend?'家具在屋外，師傅還沒批':'師傅說不行'}${nb.heard.includes(g.id)?'（點一下拿出筆記）':'（點一下聽師傅講）'}"><span class="fg">${g.glyph}</span>${g.pend?'':brushMark(g.pass)}</button>`,
   words:{start:'開始畫',win:'設計稿通過！',lose:'還要再改',back:'回到圖面'}};
 const VIEWS=['arch',...Object.keys(SKINS)];
 const ARCH_DESC='遊戲架構：玩家循環、畫面流程、四大系統模組，以及「自由擺放到屋外」的狀態與規則。';
@@ -406,10 +507,11 @@ function evaluate(){const ev=E.evaluate(L,indoor(),RULE_IDS),out=stored(),kinds=
  for(const r of ev.rules)if(NEEDS[r.id].some(k=>kinds.has(k))){r.pass=false;r.pend=true;}
  ev.passed=ev.rules.filter(r=>r.pass).length;ev.complete=ev.complete&&ev.stored===0&&ev.passed===ev.total;EV=ev;return ev;}
 const SAVE_KEY='fs-l2-redesign-v1';
-function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify({fs,openings:E.openingState(L),skinId,scaleMode,opts}));}catch(e){}}
+function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify({fs,openings:E.openingState(L),skinId,scaleMode,opts,nb}));}catch(e){}}
 function load(data){try{const d=data&&data.fs?data:JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(!d)return;if(d.openings)E.setOpeningState(L,d.openings);
  if(Array.isArray(d.fs)&&d.fs.length===FURN0.length&&d.fs.every(f=>FURN0.some(a=>a.id===f.id))){const cand=d.fs.map(f=>({...FURN0.find(a=>a.id===f.id),x:f.x,y:f.y,r:f.r,out:!!f.out,storedAt:f.storedAt||0})),ind=cand.filter(f=>!f.out);if(ind.every(f=>E.placement(L,ind,f).ok))fs=cand;}
- if(SKINS[d.skinId])skinId=d.skinId;if(d.scaleMode)scaleMode=d.scaleMode;if(d.opts)Object.assign(opts,d.opts);}catch(e){}}
+ if(SKINS[d.skinId])skinId=d.skinId;if(d.scaleMode)scaleMode=d.scaleMode;if(d.opts)Object.assign(opts,d.opts);
+ if(d.nb&&Array.isArray(d.nb.heard)){const ok=id=>RULE_IDS.includes(id);nb.heard=[...new Set([...PRIOR,...d.nb.heard.filter(ok)])];nb.auto=d.nb.auto!==false;nb.out={};for(const[id,o]of Object.entries(d.nb.out||{}))if(ok(id)&&nb.heard.includes(id)&&o&&isFinite(o.x)&&isFinite(o.y)){nb.out[id]={x:o.x,y:o.y,t:+o.t||0,z:+o.z||1};nbZ=Math.max(nbZ,+o.z||1);}}}catch(e){}}
 function remember(){hist.push({fs:clone(fs),openings:E.openingState(L)});if(hist.length>80)hist.shift();}
 function toast(t){stage.querySelectorAll('[data-slot=toast]').forEach(el=>{el.textContent=t;el.classList.add('on');});clearTimeout(toastTimer);toastTimer=setTimeout(()=>stage.querySelectorAll('[data-slot=toast]').forEach(el=>el.classList.remove('on')),2600);}
 
@@ -534,8 +636,8 @@ function renderHUD(){const sk=S(),gd=goalData();
  stage.querySelectorAll('[data-act=undo]').forEach(b=>b.disabled=!hist.length);
  stage.querySelectorAll('[data-act=retrieveAll]').forEach(b=>b.disabled=!EV.stored);
  stage.querySelectorAll('[data-act=storeAll]').forEach(b=>b.disabled=EV.stored===fs.length);
- fillTip();}
-function renderScreens(){const sk=S(),w=sk.words;
+ fillTip();if(sk.free)renderNB();}
+function renderScreens(){const sk=S(),w=sk.words;if(sk.free){maybeAutoLecture();renderLecture();}
  stage.classList.toggle('scr-intro',screen==='intro');stage.classList.toggle('scr-result',screen==='result');stage.classList.toggle('mode-openings',mode==='openings'&&screen==='game');stage.classList.toggle('carrying',!!floating);stage.classList.toggle('menu-open',menuOpen);stage.classList.toggle('list-open',listOpen);stage.classList.toggle('ready',!!EV.complete);
  const intro=stage.querySelector('.screen.intro'),res=stage.querySelector('.screen.result');
  if(screen==='intro')intro.innerHTML=`<div class="card"><div class="c-left"><div class="c-kicker">第二關</div><h1 class="c-title">廚居有序</h1><p class="c-sub">臥房避樑・水火有序</p><p class="c-story">新家是一間 L 型小宅：左邊客廳連廚房，右上是臥室，天花板右側還橫著一根大樑。搬家公司把 12 件家具隨手一放，換你重新擺，破解 9 個風水難題。</p><div class="c-map">${staticSVG()}</div></div>
@@ -599,14 +701,21 @@ function bindBoard(){
  svg.addEventListener('wheel',e=>{if(screen!=='game'||!(floating||selected))return;e.preventDefault();const now=performance.now();if(now-(svg._wt||0)<160)return;svg._wt=now;rotateAct();},{passive:false});
  svg.addEventListener('pointerup',()=>{if(openFloat){dropOpening();return;}if(floating&&down){if(down.moved)tryDrop();else{down=null;renderGhost();}}});
  svg.addEventListener('contextmenu',e=>{e.preventDefault();if(mode==='openings'){toast('門窗直接拖到想要的牆上即可');return;}if(!floating){const g=e.target.closest('[data-id]');if(g&&!byId(g.dataset.id).out)selected=g.dataset.id;}rotateAct();});}
-stage.addEventListener('click',e=>{if(skinId==='arch')return;const a=e.target.closest('[data-act]');if(a&&!a.disabled&&!a.hasAttribute('disabled')){const act=a.dataset.act;if(menuOpen&&act!=='menu'){menuOpen=false;stage.classList.remove('menu-open');}
+stage.addEventListener('click',e=>{if(skinId==='arch')return;
+ const lb=e.target.closest('[data-lec]');if(lb){if(lb.dataset.lec==='ok')lectureOK();else lectureSkip();return;}
+ const nbb=e.target.closest('[data-nb]');if(nbb){const k=nbb.dataset.nb;if(k==='room'){nbRoom=nbb.dataset.room;listOpen=true;}else listOpen=k==='open';menuOpen=false;renderAll();return;}
+ const a=e.target.closest('[data-act]');if(a&&!a.disabled&&!a.hasAttribute('disabled')){const act=a.dataset.act;if(menuOpen&&act!=='menu'){menuOpen=false;stage.classList.remove('menu-open');}
   if(act==='rotate')rotateAct();else if(act==='undo')undo();else if(act==='reset')resetAll();else if(act==='verify')verify();else if(act==='solution')solution();else if(act==='openings')toggleOpenings();
   else if(act==='store')storeAct();else if(act==='toss')tossSelected();else if(act==='menu'){menuOpen=!menuOpen;listOpen=false;renderScreens();return;}else if(act==='list'){listOpen=!listOpen;menuOpen=false;renderScreens();return;}else if(act==='storeAll')storeAll();else if(act==='retrieveAll')retrieveAll();
+  else if(act==='resetNotes')resetNotes();else if(act==='fileAll'){if(!fileAll())toast('桌上沒有攤開的筆記');}
   else if(act==='intro')setScreen('intro');else if(act==='start'||act==='close')setScreen('game');else if(act==='restart'){resetAll();hist=[];setScreen('intro');}else if(act==='next')toast('這份原型只製作第二關');return;}
  const o=e.target.closest('[data-opt]');if(o){opts[o.dataset.opt]=!opts[o.dataset.opt];renderAll();return;}
- const g=e.target.closest('[data-goal]');if(g){openGoal=openGoal===g.dataset.goal?null:g.dataset.goal;if(S().free&&g.classList.contains('fb'))listOpen=true;if(openGoal==='wealth')opts.wealth=true;renderAll();}});
+ const g=e.target.closest('[data-goal]');if(g){if(S().free&&g.classList.contains('fb')){if(g.dataset.goal==='wealth'&&!opts.wealth){opts.wealth=true;}pullNote(g.dataset.goal);return;}openGoal=openGoal===g.dataset.goal?null:g.dataset.goal;if(openGoal==='wealth')opts.wealth=true;renderAll();}});
 window.addEventListener('keydown',e=>{if(skinId==='arch')return;if(e.target.closest&&e.target.closest('input,select,textarea'))return;const k=e.key.toLowerCase();
  if(screen!=='game'){if(k==='enter'&&screen==='intro')setScreen('game');if(k==='escape'&&screen==='result')setScreen('game');return;}
+ if(S().free&&lecture){if(k==='enter'){e.preventDefault();lectureOK();}else if(k==='escape')lectureSkip();return;}
+ if(S().free&&/^[1-9]$/.test(e.key)&&!floating){pullNote(GOALS[+e.key-1].id);return;}
+ if(S().free&&k==='escape'&&!floating&&!menuOpen&&!listOpen&&Object.keys(nb.out).length){fileAll();return;}
  if(S().free){if(k==='m'){menuOpen=!menuOpen;listOpen=false;renderScreens();return;}if(k==='h'||k==='?'&&!e.shiftKey){listOpen=!listOpen;menuOpen=false;renderScreens();return;}if(k==='b'){retrieveAll();return;}if(k==='delete'||k==='backspace'){e.preventDefault();tossSelected();return;}if(k==='escape'&&(menuOpen||listOpen)&&!floating){menuOpen=listOpen=false;renderScreens();return;}if(k==='?'){setScreen('intro');return;}}
  if(k==='r'){e.preventDefault();rotateAct();}else if(k==='escape')cancelFloat();else if((e.ctrlKey||e.metaKey)&&k==='z'){e.preventDefault();undo();}else if(k==='d')toggleOpenings();else if(k==='enter')verify();});
 
@@ -627,7 +736,7 @@ function culprits(){const out={},ind=indoor(),add=(f,t)=>{if(f&&!(floating&&floa
   else add(k({bed_door:'bed',bed_window:'bed',stove_entry:'stove',water_fire:'stove',mirror:'desk',desk_backdoor:'desk',sofa:'sofa',wealth:'plant'}[r.id]),g);}
  for(const id of EV.access.unusable)add(byId(id),'走不到');return out;}
 function notesSVG(P){if(opts.notes===false)return'';const cs=culprits(),boxes=[];let s='';
- for(const[id,ts]of Object.entries(cs)){const f=byId(id);if(!f||f.out)continue;const sz=E.size(f),cx=(f.x+sz.w/2)*C,cy=(f.y+sz.h/2)*C,emph=openGoal&&ts.includes(GOALS.find(g=>g.id===openGoal)?.title);
+ for(const[id,ts]of Object.entries(cs)){const f=byId(id);if(!f||f.out)continue;const sz=E.size(f),cx=(f.x+sz.w/2)*C,cy=(f.y+sz.h/2)*C,fg=hoverGoal||openGoal,emph=fg&&ts.includes(GOALS.find(g=>g.id===fg)?.title);
   s+=`<ellipse cx="${cx}" cy="${cy}" rx="${sz.w*C/2+12}" ry="${sz.h*C/2+10}" fill="none" stroke="#D8432F" stroke-width="${emph?6:3.5}" filter="url(#rough)"/>`;
   const tx=(f.x+sz.w)*C+10;let ty=f.y*C+4;const hgt=ts.length*24,wid=Math.max(...ts.map(t=>t.length))*21;while(boxes.some(b=>tx<b[0]+b[2]&&b[0]<tx+wid&&ty-20<b[1]+b[3]&&b[1]<ty-20+hgt))ty+=24;boxes.push([tx,ty-20,wid,hgt]);ts.forEach((t,i)=>{s+=`<text x="${tx}" y="${ty+i*24}" font-size="21" fill="#D8432F" stroke="#FBF8F0" stroke-width="5" paint-order="stroke" font-weight="700">${t}</text>`;});}
  return s;}
@@ -671,6 +780,163 @@ function fling(f,v){const vel={...v};animate(f,dt=>{f.px+=vel.x*dt;f.py+=vel.y*d
 function glide(f,tx,ty){const sx=f.px,sy=f.py;let t=0;animate(f,dt=>{t=Math.min(1,t+dt/320);const e=1-Math.pow(1-t,3);f.px=sx+(tx-sx)*e;f.py=sy+(ty-sy)*e;return t<1;});}
 function dropFree(){const f=byId(floating.id),wasIn=!f.out;remember();f.out=true;f.px=floating.px;f.py=floating.py;if(wasIn){f.tilt=Math.random()*16-8;f.storedAt=nextSeq();}if(selected===f.id)selected=null;const v=flingVel();floating=null;down=null;renderAll();if(v){fling(f,v);toast('「'+f.name+'」甩出去了');}return true;}
 function tossSelected(){let id=selected;if(floating){id=floating.id;floating=null;down=null;stage.classList.remove('carrying');}if(!id){toast('先點一件家具，再按 Delete 丟出屋外');return;}const f=byId(id);if(f.out)return;remember();const[tx,ty]=nextSpot(f);f.out=true;f.px=f.x;f.py=f.y;f.tilt=Math.random()*16-8;f.storedAt=nextSeq();selected=null;renderAll();glide(f,tx,ty);}
+
+/* ---------- 專注手繪：師傅判語、筆記手帳、可以亂扔的筆記 ---------- */
+const INK='#2E5AAC',RED='#C8321E';
+const ROOMS=[{id:'bed',name:'臥室',tab:'#F2B8C6'},{id:'kitchen',name:'廚房',tab:'#9FD3D0'},{id:'living',name:'客廳',tab:'#F4D35E'}];
+const PRIOR=['bed_door','sofa','wealth','bed_window','desk_backdoor'];   /* 第一關就聽過的課 */
+const LESSONS=['beam','stove_entry','water_fire','mirror'];              /* 第二關師傅新講的課 */
+const NOTES={
+ beam:{room:'living',lines:['床、沙發、梳妝台 → 整個離開樑下','只壓到一格也不行！','衣櫃放樑下沒關係'],say:'樑壓在頭上，睡不安、坐不穩。',doodle:'sweat',
+  talk:'看見天花板右邊那根大樑沒？樑壓在頭上，人睡不安、坐不穩。床、沙發、梳妝台都給我整個挪開它，壓到一格都不行。衣櫃倒是無妨，放樑下正好。'},
+ bed_door:{room:'bed',lines:['房門往內直看、兩格寬 = 沖','床不能在這條路上','或用衣櫃、冰箱整個擋住'],say:'門一開就衝著床，氣太急。',
+  talk:'房門一開，直直往裡看那兩格寬的路，不能有床。真的躲不開，就拿衣櫃、冰箱這種高櫃整個擋住。'},
+ stove_entry:{room:'kitchen',lines:['大門往內直看、兩格寬','這條線上不能看到爐灶','牆、冰箱、高櫃可以擋'],say:'灶是財庫，要藏，不能一進門就露。',
+  talk:'灶是一家的財庫，要藏。從大門往屋裡直直看，兩格寬那條線上不能看見爐灶。真要放那邊，就拿牆、冰箱或高櫃把視線擋掉。'},
+ water_fire:{room:'kitchen',lines:['灶 ✗ 水槽、灶 ✗ 冰箱','上下左右都不能共用一條邊','中間塞備餐櫃最簡單'],say:'水火不相容，中間要隔開。',doodle:'flame',
+  talk:'水火不相容。爐灶不能跟水槽、冰箱貼在一起，上下左右都算。中間夾一個備餐櫃當緩衝，最省事。'},
+ mirror:{room:'bed',lines:['鏡子跟著梳妝台轉','看鏡面朝哪一邊','那邊不能看到床、房門'],say:'鏡子照床，半夜醒來會嚇到自己。',
+  talk:'鏡子跟著梳妝台走。你看鏡面朝哪邊，那邊就不能看到床，也不能看到房門。半夜醒來被自己嚇一跳，可不好。'},
+ sofa:{room:'living',lines:['厚的那邊 = 靠背','整邊貼實牆','窗、門口、矮櫃都不算！'],say:'坐要有靠山，背後空空坐不住。',doodle:'master',
+  talk:'沙發厚的那一邊是靠背，要整片貼著實牆。窗戶、門口、矮櫃，都不算靠山。'},
+ wealth:{room:'living',lines:['打開「財位」顯示看候選點','大門斜前方、兩面有靠的角落','發財盆栽放進去'],say:'財位要穩、要有靠，再放點生氣。',doodle:'coin',
+  talk:'大門斜前方、兩面都有牆或高櫃靠著的角落，就是財位。把發財盆栽擺進去。'},
+ bed_window:{room:'bed',lines:['放枕頭那端 = 床頭','整條邊貼實牆','不能貼窗、不能貼門口'],say:'頭要靠得住，背後是窗睡不沉。',doodle:'cat',
+  talk:'放枕頭那一端整條邊都要貼實牆，不能貼著窗戶或門口。'},
+ desk_backdoor:{room:'bed',lines:['看椅背朝哪一邊','那邊不能看到大門、房門','換個方向，或用高櫃擋'],say:'背對門坐，有人進來都不知道。',
+  talk:'坐在梳妝台前，背後不能對著門。換個方向，或拿高櫃完整擋住。'}};
+
+/* 筆記插圖：玩家自己畫的規則示意（藍筆），左錯右對 */
+const dW=d=>`<path class="dr" d="${d}" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
+const dWin=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#1d1d1f" stroke-width="8"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#BFE0F2" stroke-width="3.5"/>`;
+const dF=(x,y,w,h,t,fill='#ffffff')=>`<rect class="dr" x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="${fill}" stroke="${INK}" stroke-width="2.2"/><text x="${x+w/2}" y="${y+h/2+5}" text-anchor="middle" font-size="14" fill="${INK}">${t}</text>`;
+const dPil=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="#DCE7F5" stroke="${INK}" stroke-width="1.6"/>`;
+const dA=(x1,y1,x2,y2)=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return`<line class="dr" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${INK}" stroke-width="2" stroke-dasharray="6 5"/><path d="M${x2} ${y2}L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)}M${x2} ${y2}L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>`;};
+const dOk=(x,y,t)=>`<text x="${x}" y="${y}" font-size="15" fill="${INK}">✓ ${t}</text>`,dNg=(x,y,t)=>`<text x="${x}" y="${y}" font-size="15" fill="${INK}">✗ ${t}</text>`;
+const dDiv=`<line x1="180" y1="6" x2="180" y2="146" stroke="${INK}" stroke-dasharray="3 6" opacity=".45"/>`;
+const dHatch=`<pattern id="nbH" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#F7E6C8"/><line x1="0" y1="0" x2="0" y2="9" stroke="#C9A36B" stroke-width="3"/></pattern>`;
+const FIGS={
+ beam:dHatch+`<rect x="74" y="6" width="42" height="124" fill="url(#nbH)"/><text x="95" y="146" text-anchor="middle" font-size="13" fill="#9a7a45">樑</text>${dF(50,44,84,60,'床','#ffffffcc')}${dPil(54,48,76,12)}<rect x="270" y="6" width="42" height="124" fill="url(#nbH)"/><text x="291" y="146" text-anchor="middle" font-size="13" fill="#9a7a45">樑</text>${dF(274,26,34,94,'衣櫃')}${dF(196,40,62,84,'床')}${dPil(200,44,54,12)}${dDiv}${dNg(30,164,'床壓在樑下')}${dOk(196,164,'床離開・衣櫃無妨')}`,
+ bed_door:`${dW('M10 20H62M110 20H170')}<path d="M62 20V68A48 48 0 0 0 110 20" fill="none" stroke="#1d1d1f" stroke-width="2"/><rect x="62" y="20" width="48" height="120" fill="#2E5AAC12" stroke="${INK}" stroke-dasharray="5 5"/>${dF(46,86,80,48,'床','#ffffffdd')}${dA(86,30,86,80)}${dW('M190 20H242M290 20H352')}<path d="M242 20V68A48 48 0 0 0 290 20" fill="none" stroke="#1d1d1f" stroke-width="2"/><rect x="242" y="20" width="48" height="120" fill="#2E5AAC12" stroke="${INK}" stroke-dasharray="5 5"/>${dF(298,56,52,80,'床')}${dA(266,30,266,120)}${dDiv}${dNg(24,164,'房門直沖床')}${dOk(196,164,'床躲開房門前')}`,
+ stove_entry:`${dW('M14 8V52M14 100V146')}<path d="M14 52H62A48 48 0 0 1 14 100" fill="none" stroke="#1d1d1f" stroke-width="2"/><text x="22" y="44" font-size="13" fill="#6a6560">大門</text>${dA(22,76,118,76)}${dF(122,52,46,48,'灶')}${dW('M194 8V52M194 100V146')}<path d="M194 52H242A48 48 0 0 1 194 100" fill="none" stroke="#1d1d1f" stroke-width="2"/><text x="202" y="44" font-size="13" fill="#6a6560">大門</text>${dA(202,76,248,76)}${dF(252,36,30,80,'冰箱')}${dF(304,52,46,48,'灶')}${dDiv}${dNg(20,164,'一進門看見灶')}${dOk(200,164,'高櫃擋住視線')}`,
+ water_fire:`${dF(26,52,62,56,'灶')}${dF(88,52,66,56,'水槽')}<text x="88" y="42" text-anchor="middle" font-size="15" fill="${INK}">滋——</text>${dF(192,52,50,56,'灶')}${dF(242,52,52,56,'備餐')}${dF(294,52,58,56,'水槽')}${dDiv}${dNg(24,164,'灶貼水槽／冰箱')}${dOk(194,164,'中間夾備餐櫃')}`,
+ mirror:`<path d="M80 80L168 34V126Z" fill="#2E5AAC14" stroke="${INK}" stroke-dasharray="5 5"/>${dF(16,58,56,44,'梳妝台')}<line x1="76" y1="62" x2="76" y2="98" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>${dF(118,54,48,52,'床','#ffffffdd')}${dW('M190 14H352')}<path d="M224 100L196 22H252Z" fill="#2E5AAC14" stroke="${INK}" stroke-dasharray="5 5"/>${dF(196,108,56,34,'梳妝台')}<line x1="204" y1="104" x2="244" y2="104" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>${dF(292,36,56,84,'床')}${dDiv}${dNg(20,164,'鏡面照到床')}${dOk(196,164,'鏡面對著空牆')}`,
+ sofa:`${dWin(18,22,162,22)}${dF(34,28,112,48,'沙發')}<rect x="34" y="28" width="112" height="13" rx="5" fill="${INK}" opacity=".3"/><text x="90" y="104" text-anchor="middle" font-size="13" fill="#6a6560">背後是窗</text>${dW('M196 22H350')}${dF(214,28,112,48,'沙發')}<rect x="214" y="28" width="112" height="13" rx="5" fill="${INK}" opacity=".3"/><text x="270" y="104" text-anchor="middle" font-size="13" fill="#6a6560">靠山！</text>${dDiv}${dNg(24,164,'靠背貼窗、矮櫃')}${dOk(198,164,'靠背整片貼實牆')}`,
+ wealth:`${dW('M40 12H320V140H150M102 140H40V12')}<path d="M102 140V92A48 48 0 0 1 150 140" fill="none" stroke="#1d1d1f" stroke-width="2"/><text x="108" y="132" font-size="13" fill="#6a6560">大門</text>${dA(132,124,286,40)}<circle cx="300" cy="30" r="13" fill="#CFE6C4" stroke="${INK}" stroke-width="2"/><path d="M300 30l-9-12M300 30l9-12M300 30l0-14" stroke="${INK}" stroke-width="2" stroke-linecap="round"/><text x="250" y="68" font-size="15" fill="${INK}">財位</text>${dOk(40,164,'大門斜前方、兩面有靠的角落')}`,
+ bed_window:`${dWin(20,26,20,126)}${dF(24,48,96,56,'床')}${dPil(28,52,14,48)}<text x="72" y="128" text-anchor="middle" font-size="13" fill="#6a6560">床頭貼窗</text>${dW('M204 20V140')}${dF(208,48,96,56,'床')}${dPil(212,52,14,48)}${dDiv}${dNg(24,164,'床頭貼窗／門口')}${dOk(198,164,'床頭整邊貼實牆')}`,
+ desk_backdoor:`${dW('M10 140H60M108 140H170')}<path d="M60 140V92A48 48 0 0 1 108 140" fill="none" stroke="#1d1d1f" stroke-width="2"/>${dF(58,14,74,30,'梳妝台')}<circle cx="95" cy="60" r="11" fill="#fff" stroke="${INK}" stroke-width="2"/>${dA(95,74,88,124)}${dW('M190 140H240M288 140H350M350 8V140')}<path d="M240 140V92A48 48 0 0 1 288 140" fill="none" stroke="#1d1d1f" stroke-width="2"/>${dF(312,30,34,74,'台')}<circle cx="292" cy="67" r="11" fill="#fff" stroke="${INK}" stroke-width="2"/>${dDiv}${dNg(20,164,'椅背對著門')}${dOk(196,164,'椅背朝實牆')}`};
+const figSVG=id=>FIGS[id]?`<svg class="fig" viewBox="0 0 360 172" font-family="LXGW WenKai TC,serif">${FIGS[id]}</svg>`:'';
+/* 塗鴉：偶爾出現的趣味 */
+const DOODLES={
+ sweat:{pos:'right:16px;bottom:40px',svg:`<svg width="78" height="70" viewBox="0 0 78 70"><rect x="8" y="4" width="62" height="10" fill="url(#nbH)" stroke="${INK}" stroke-width="1.5"/><circle cx="39" cy="44" r="18" fill="#fff" stroke="${INK}" stroke-width="2"/><path d="M31 41h4M43 41h4M32 52q7-5 14 0" stroke="${INK}" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M58 30q4 6 0 9q-4-3 0-9z" fill="#BFE0F2" stroke="${INK}" stroke-width="1.4"/><path d="M28 18l3 6M39 17v7M50 18l-3 6" stroke="${INK}" stroke-width="1.6" stroke-linecap="round"/></svg>`},
+ flame:{pos:'right:14px;bottom:42px',svg:`<svg width="86" height="56" viewBox="0 0 86 56"><path d="M18 50c-12-6-8-20 0-30 1 8 6 8 6 2 8 8 9 22-6 28z" fill="#FBD3C4" stroke="${INK}" stroke-width="2"/><path d="M66 12c8 12 12 18 12 25a12 12 0 0 1-24 0c0-7 4-13 12-25z" fill="#D9ECF7" stroke="${INK}" stroke-width="2"/><text x="43" y="38" text-anchor="middle" font-size="14" fill="${INK}" font-weight="700">VS</text><path d="M14 30l3 3M22 30l-3 3M62 34h3M69 34h3" stroke="${INK}" stroke-width="1.6" stroke-linecap="round"/></svg>`},
+ master:{pos:'right:12px;bottom:36px',svg:`<svg width="80" height="84" viewBox="0 0 80 84"><circle cx="40" cy="30" r="18" fill="#fff" stroke="${INK}" stroke-width="2"/><circle cx="33" cy="28" r="5" fill="none" stroke="${INK}" stroke-width="1.6"/><circle cx="47" cy="28" r="5" fill="none" stroke="${INK}" stroke-width="1.6"/><path d="M38 28h4M30 40q10 26 10 26q0 0 10-26" fill="#fff" stroke="${INK}" stroke-width="1.8"/><path d="M26 18q14-12 28 0" fill="none" stroke="${INK}" stroke-width="2"/><text x="40" y="82" text-anchor="middle" font-size="13" fill="${INK}">「靠山！」</text></svg>`},
+ coin:{pos:'right:20px;bottom:40px',svg:`<svg width="70" height="64" viewBox="0 0 70 64"><g fill="#FCE9A8" stroke="${INK}" stroke-width="1.8"><ellipse cx="30" cy="54" rx="20" ry="6"/><ellipse cx="30" cy="46" rx="20" ry="6"/><ellipse cx="30" cy="38" rx="20" ry="6"/><ellipse cx="30" cy="30" rx="20" ry="6"/></g><path d="M58 8v14M51 15h14M54 11l8 8M62 11l-8 8" stroke="${INK}" stroke-width="1.6" stroke-linecap="round"/></svg>`},
+ cat:{pos:'right:14px;bottom:40px',svg:`<svg width="84" height="56" viewBox="0 0 84 56"><path d="M10 46q0-22 30-22q26 0 30 16q2 8-8 8H14q-4 0-4-2z" fill="#fff" stroke="${INK}" stroke-width="2"/><path d="M16 30l2-12 8 8M34 24l4-11 5 11" fill="#fff" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><path d="M20 36q3 2 6 0M30 36q3 2 6 0" stroke="${INK}" stroke-width="1.6" fill="none"/><path d="M70 40q12 2 8-10" stroke="${INK}" stroke-width="2" fill="none"/><text x="58" y="18" font-size="13" fill="${INK}">zzZ</text></svg>`}};
+
+/* ---- 測試用筆記：只為了看手帳塞滿時的樣子，正式版刪掉 ---- */
+const TEST_GOALS=[['bed','測試規則一','一'],['bed','測試規則二','二'],['bed','測試規則三','三'],['bed','測試規則四','四'],['bed','測試規則五','五'],['bed','測試規則六','六'],['bed','測試規則七','七'],['bed','測試規則八','八'],
+ ['kitchen','測試規則甲','甲'],['kitchen','測試規則乙','乙'],['kitchen','測試規則丙','丙'],['living','測試規則子','子'],['living','測試規則丑','丑']]
+ .map(([room,title,glyph],i)=>({id:'test_'+i,title,glyph,room}));
+const TEST_V={};TEST_GOALS.forEach((g,i)=>{TEST_V[g.id]=['pass','fail','pend'][i%3];NOTES[g.id]={room:g.room,lines:['測試用的筆記內容','第二行測試文字','第三行測試文字'],say:'測試用。'};});
+let nb={heard:[...PRIOR],out:{},auto:true},nbRoom='bed',lecture=null,nbZ=20,hoverGoal=null,nbDrag=null,nbBump=null,nbFresh=null,prevV={};
+const NOTE_W=430,NB_MAX=4;
+const roomOf=id=>ROOMS.find(r=>r.id===NOTES[id].room);
+const verdictOf=id=>TEST_V[id]||verdict(id);
+const verdict=id=>{const r=EV&&EV.rules.find(r=>r.id===id);return!r?'pend':r.pend?'pend':r.pass?'pass':'fail';};
+function brushMark(pass){return pass?`<svg class="bm" viewBox="0 0 60 60"><path d="M41 12C24 5 8 17 10 31c2 14 16 20 28 16 11-4 15-17 8-27-3-4-8-7-13-8" fill="none" stroke="${RED}" stroke-width="4.6" stroke-linecap="round" opacity=".88"/><path d="M38 13C26 9 14 18 13 29" fill="none" stroke="${RED}" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>`
+ :`<svg class="bm" viewBox="0 0 60 60"><path d="M10 15c2-2 4-2 6 0c9 9 19 20 33 31c2 2 1 4-1 3C34 41 22 30 10 18c-1-1-1-2 0-3z" fill="${RED}" opacity=".85"/><path d="M50 9c1 0 2 2 1 3C40 23 29 36 18 52c-1 2-4 1-3-1C25 34 36 20 47 10c1-1 2-1 3-1z" fill="${RED}" opacity=".85"/></svg>`;}
+const markFor=id=>{const v=verdictOf(id);return v==='pend'?'':brushMark(v==='pass');};
+const goalOf=id=>GOALS.find(g=>g.id===id)||TEST_GOALS.find(g=>g.id===id);
+const heardIn=room=>[...GOALS.filter(g=>NOTES[g.id].room===room&&nb.heard.includes(g.id)),...TEST_GOALS.filter(g=>NOTES[g.id].room===room)];
+const stPt=e=>{const r=stage.getBoundingClientRect();return{x:(e.clientX-r.left)/scale,y:(e.clientY-r.top)/scale};};
+const coverC=()=>({x:141,y:906});
+
+function noteHTML(id){const g=goalOf(id),n=NOTES[id],rm=roomOf(id),d=n.doodle&&DOODLES[n.doodle];
+ return`<div class="np"><div class="nh"><div class="nv" data-v="${verdictOf(id)}">${markFor(id)}</div><span class="tg">${g.glyph}</span><b>${g.title}</b><span class="room" style="background:${rm.tab}">${rm.name}</span></div>
+ ${figSVG(id)}<ul>${n.lines.map(l=>`<li>${l}</li>`).join('')}</ul>
+ <div class="say">師傅說：「${n.say}」</div><div class="foot"><span>${PRIOR.includes(id)?'第一關・記':'第二關・記'}</span><span>雙擊或甩出畫面就收回手帳</span></div>
+ ${d?`<div class="doo" style="${d.pos}">${d.svg}</div>`:''}</div><div class="tape" style="background:${rm.tab}"></div>`;}
+function placeNote(el,o){el.style.transform=`translate(${o.x.toFixed(1)}px,${o.y.toFixed(1)}px) rotate(${(o.t||0).toFixed(2)}deg)`;el.style.zIndex=o.z||1;}
+function noteEl(id){return stage.querySelector(`.note[data-note="${id}"]`);}
+function renderNotes(){const box=stage.querySelector('.f-notes');if(!box)return;
+ for(const el of [...box.children])if(!nb.out[el.dataset.note]&&!el.classList.contains('filing'))el.remove();
+ for(const[id,o]of Object.entries(nb.out)){let el=noteEl(id);
+  if(!el){el=document.createElement('div');el.className='note';el.dataset.note=id;el.innerHTML=noteHTML(id);box.appendChild(el);placeNote(el,o);}
+  const nv=el.querySelector('.nv'),v=verdictOf(id);if(nv.dataset.v!==v){nv.dataset.v=v;nv.innerHTML=markFor(id);nv.animate?.([{transform:'scale(1.7) rotate(-14deg)',opacity:0},{transform:'none',opacity:1}],{duration:420,easing:'ease-out'});}}}
+function renderNotebook(){const cov=stage.querySelector('.nb-cover'),op=stage.querySelector('.nb-open');if(!cov)return;
+ const rooms=ROOMS.filter(r=>heardIn(r.id).length);if(!rooms.some(r=>r.id===nbRoom)&&rooms.length)nbRoom=rooms[0].id;
+ const tabs=on=>`<div class="nb-tabs">${rooms.map(r=>`<button class="nb-tab${on&&r.id===nbRoom?' on':''}${nbBump===r.id?' bump':''}${nbFresh===r.id?' fresh':''}" data-nb="room" data-room="${r.id}" style="background:${r.tab}">${r.name}</button>`).join('')}</div>`;
+ cov.innerHTML=`<div class="nb-book"><div class="nb-label">徒弟筆記<small>師傅說的都記這</small></div><div class="nb-band"></div><div class="nb-count">${nb.heard.length} 張筆記・<kbd>H</kbd></div></div>${tabs(false)}`;
+ const rm=ROOMS.find(r=>r.id===nbRoom),list=heardIn(nbRoom);
+ op.innerHTML=`<div class="nb-spread"><div class="nb-pages"><div class="nb-page"><h3>${rm.name}<small>${list.length} 張</small></h3><div class="nb-grid">${list.map((g,i)=>{const away=!!nb.out[g.id];
+   return`<div class="nb-thumb${away?' away':''}" data-thumb="${g.id}" style="--r:${[-.6,.5,-.3,.7][i%4]}deg"><span class="mk">${markFor(g.id)}</span><span class="tg">${g.glyph}</span><b>${g.title}</b></div>`;}).join('')}</div></div></div></div>
+  ${tabs(true)}<button class="nb-close" data-nb="close">闔上 <kbd>H</kbd></button>`;
+ nbBump=null;nbFresh=null;}
+function stampHeader(){if(!EV)return;for(const g of GOALS){const v=verdict(g.id);if(prevV[g.id]&&prevV[g.id]!==v){const b=stage.querySelector(`.fb[data-goal="${g.id}"]`);if(b)b.classList.add('stampIn');}prevV[g.id]=v;}}
+function renderNB(){if(!S().free)return;renderNotebook();renderNotes();stampHeader();renderLecture();}
+
+/* 抽出／收回 */
+function topZ(){return++nbZ;}
+function spotFor(id){const b=stage.querySelector(`.fb[data-goal="${id}"]`),H=470;let ax=300,ay=220;
+ if(b){const r=b.getBoundingClientRect(),s=stage.getBoundingClientRect();ax=(r.left+r.width/2-s.left)/scale-NOTE_W/2;ay=(r.bottom-s.top)/scale+30;}
+ const others=Object.values(nb.out),ov=(x,y)=>others.reduce((a,o)=>a+Math.max(0,Math.min(x+NOTE_W,o.x+NOTE_W)-Math.max(x,o.x))*Math.max(0,Math.min(y+H,o.y+H)-Math.max(y,o.y)),0);
+ let best=null,bs=1e18;for(let y=200;y<=1080-H-20;y+=40)for(let x=30;x<=1920-NOTE_W-30;x+=40){const s=ov(x,y)*50+Math.hypot(x-ax,y-ay);if(s<bs){bs=s;best={x,y};}}
+ return best||{x:ax,y:ay};}
+function makeRoom(){const ids=Object.keys(nb.out);if(ids.length<NB_MAX)return;const old=ids.sort((a,b)=>nb.out[a].z-nb.out[b].z)[0];fileNote(old,true);}
+function pullNote(id,target){if(!nb.heard.includes(id)){startLecture([id],true);return;}
+ const o=nb.out[id];if(o){o.z=topZ();const el=noteEl(id);if(el){placeNote(el,o);el.animate?.([{transform:el.style.transform+' rotate(3deg)'},{transform:el.style.transform+' rotate(-3deg)'},{transform:el.style.transform}],{duration:300});}return;}
+ makeRoom();const t=target||spotFor(id),c=coverC();nb.out[id]={x:t.x,y:t.y,t:Math.random()*8-4,z:topZ()};renderAll();
+ const el=noteEl(id);if(!el)return;const fin=el.style.transform;el.style.transform=`translate(${c.x-NOTE_W/2}px,${c.y-180}px) scale(.15)`;el.style.opacity='.3';void el.offsetWidth;
+ el.style.transition='transform .5s cubic-bezier(.2,.9,.3,1.15),opacity .3s';el.style.transform=fin;el.style.opacity='1';setTimeout(()=>{el.style.transition='';},520);}
+function fileNote(id,quiet){const o=nb.out[id];if(!o)return;const el=noteEl(id),c=coverC();delete nb.out[id];nbBump=NOTES[id].room;
+ if(hoverGoal===id)hoverGoal=null;
+ if(el){el.classList.add('filing');el.style.pointerEvents='none';el.style.transform=`translate(${c.x-NOTE_W/2}px,${c.y-180}px) scale(.12) rotate(0deg)`;el.style.opacity='0';setTimeout(()=>el.remove(),400);}
+ if(!quiet)toast('「'+goalOf(id).title+'」筆記收回手帳了');renderAll();}
+function fileAll(){const ids=Object.keys(nb.out);if(!ids.length)return false;ids.forEach(id=>fileNote(id,true));toast('桌上的筆記都收回手帳了');return true;}
+function visibleFrac(id){const o=nb.out[id],el=noteEl(id);if(!o||!el)return 1;const w=NOTE_W,h=el.offsetHeight||460,ix=Math.max(0,Math.min(1920,o.x+w)-Math.max(0,o.x)),iy=Math.max(0,Math.min(1080,o.y+h)-Math.max(0,o.y));return ix*iy/(w*h);}
+function overNotebook(p){const r=listOpen?{x:46,y:1080-56-800,w:1180,h:800}:{x:46,y:1080-56-236,w:240,h:236};return p.x>=r.x&&p.x<=r.x+r.w&&p.y>=r.y&&p.y<=r.y+r.h;}
+function settleNote(id){if(!nb.out[id])return;if(visibleFrac(id)<.35)fileNote(id);else save();}
+function flingNote(id,v){const o=nb.out[id],el=noteEl(id);if(!o||!el)return;let last=performance.now();
+ const tick=t=>{if(!nb.out[id]||nbDrag&&nbDrag.id===id)return;const dt=Math.min(40,t-last);last=t;o.x+=v.x*dt;o.y+=v.y*dt;o.t=Math.max(-22,Math.min(22,(o.t||0)+v.x*dt*.012));const k=Math.pow(.991,dt);v.x*=k;v.y*=k;placeNote(el,o);
+  if(visibleFrac(id)===0){fileNote(id);return;}if(Math.hypot(v.x,v.y)>.03)requestAnimationFrame(tick);else settleNote(id);};requestAnimationFrame(tick);}
+function noteDown(e){const thumb=e.target.closest('[data-thumb]'),noteE=e.target.closest('.note');if(!thumb&&!noteE)return false;if(e.button!==0||lecture)return true;
+ e.preventDefault();const p=stPt(e);let id,el;
+ if(thumb){id=thumb.dataset.thumb;if(nb.out[id]){fileNote(id);return true;}makeRoom();nb.out[id]={x:p.x-NOTE_W/2,y:p.y-60,t:Math.random()*8-4,z:topZ()};renderAll();el=noteEl(id);}
+ else{id=noteE.dataset.note;el=noteE;nb.out[id].z=topZ();placeNote(el,nb.out[id]);}
+ if(!el)return true;const o=nb.out[id];nbDrag={id,el,ox:p.x-o.x,oy:p.y-o.y,sx:p.x,sy:p.y,moved:false,fromThumb:!!thumb,samples:[{t:performance.now(),x:p.x,y:p.y}],pid:e.pointerId};
+ el.classList.add('drag');try{el.setPointerCapture(e.pointerId);}catch(err){}return true;}
+function noteMove(e){if(!nbDrag||e.pointerId!==nbDrag.pid)return;const p=stPt(e),o=nb.out[nbDrag.id];if(!o)return;if(Math.hypot(p.x-nbDrag.sx,p.y-nbDrag.sy)>4)nbDrag.moved=true;
+ o.x=p.x-nbDrag.ox;o.y=p.y-nbDrag.oy;placeNote(nbDrag.el,o);nbDrag.samples.push({t:performance.now(),x:p.x,y:p.y});if(nbDrag.samples.length>8)nbDrag.samples.shift();
+ stage.querySelector('.nb-cover')?.classList.toggle('hot',overNotebook(p));}
+function noteUp(e){if(!nbDrag||e.pointerId!==nbDrag.pid)return;const d=nbDrag,p=stPt(e);nbDrag=null;d.el.classList.remove('drag');stage.querySelector('.nb-cover')?.classList.remove('hot');
+ if(!nb.out[d.id])return;
+ if(d.fromThumb&&!d.moved){const o=nb.out[d.id],t={x:1010+Object.keys(nb.out).length*36,y:180+Object.keys(nb.out).length*40};listOpen=false;renderAll();const el=noteEl(d.id),sx=o.x,sy=o.y;let k=0,last=performance.now();
+  const tick=t2=>{k=Math.min(1,k+(t2-last)/360);last=t2;const ee=1-Math.pow(1-k,3);o.x=sx+(t.x-sx)*ee;o.y=sy+(t.y-sy)*ee;if(el)placeNote(el,o);if(k<1)requestAnimationFrame(tick);else save();};requestAnimationFrame(tick);return;}
+ if(d.moved&&overNotebook(p)){fileNote(d.id,d.fromThumb);return;}
+ const now=performance.now(),s=d.samples.filter(a=>now-a.t<100);if(s.length>=2){const a=s[0],b=s[s.length-1],dt=Math.max(16,b.t-a.t),v={x:(b.x-a.x)/dt,y:(b.y-a.y)/dt};if(Math.hypot(v.x,v.y)>.25){flingNote(d.id,v);return;}}
+ settleNote(d.id);}
+
+/* 師傅講課：聽完才把筆記寫進手帳 */
+function startLecture(ids,pullAfter){lecture={queue:ids,i:0,pullAfter:!!pullAfter};listOpen=false;menuOpen=false;renderAll();}
+function renderLecture(){stage.classList.toggle('lecturing',!!lecture);const box=stage.querySelector('.f-lecture');if(!box)return;if(!lecture){box.innerHTML='';box.dataset.k='';return;}
+ const id=lecture.queue[lecture.i],g=GOALS.find(g=>g.id===id),n=NOTES[id],key=id+lecture.i;if(box.dataset.k===key)return;box.dataset.k=key;const multi=lecture.queue.length>1,last=lecture.i===lecture.queue.length-1;
+ box.innerHTML=`<div class="lec"><div><div class="kick">師傅開講${multi?`・第 ${lecture.i+1} 課／共 ${lecture.queue.length} 課`:''}</div><h2>${g.glyph}・${g.title}</h2><div class="who"><div class="seal">師</div><div class="bub">${n.talk}</div></div></div>
+  <div class="board"><div class="cap">師傅邊講邊畫（你在旁邊抄）</div>${figSVG(id)}</div>
+  <div class="btns"><div class="dots">${multi?lecture.queue.map((_,i)=>`<i class="${i<=lecture.i?'on':''}"></i>`).join(''):''}</div><div><button class="btn ghost" data-lec="skip">${multi?'先去擺擺看（剩下的之後點上方格子再聽）':'晚點再聽'}</button> <button class="btn primary" data-lec="ok">聽懂了，記進手帳${last?'':'・下一課'} <kbd>Enter</kbd></button></div></div></div>`;}
+function lectureOK(){if(!lecture)return;const id=lecture.queue[lecture.i],isNew=!nb.heard.includes(id),room=NOTES[id].room,roomNew=isNew&&!heardIn(room).length;if(isNew)nb.heard.push(id);
+ const bd=stage.querySelector('.lec .board');if(bd){const r=bd.getBoundingClientRect(),s=stage.getBoundingClientRect(),c=coverC(),fx=(r.left+r.width/2-s.left)/scale-100,fy=(r.top+r.height/2-s.top)/scale-75,fly=document.createElement('div');
+  fly.className='fly';fly.textContent=GOALS.find(g=>g.id===id).glyph;fly.style.transform=`translate(${fx}px,${fy}px) rotate(-4deg)`;stage.appendChild(fly);void fly.offsetWidth;fly.style.transform=`translate(${c.x-100}px,${c.y-75}px) scale(.25) rotate(8deg)`;fly.style.opacity='.2';setTimeout(()=>fly.remove(),720);}
+ nbBump=room;if(roomNew)nbFresh=room;toast('記進手帳：'+GOALS.find(g=>g.id===id).title+(roomNew?'（新的頁籤：'+roomOf(id).name+'）':''));
+ const pull=lecture.pullAfter&&lecture.queue.length===1;lecture.i++;if(lecture.i>=lecture.queue.length)lecture=null;renderAll();if(pull)setTimeout(()=>pullNote(id),760);}
+function lectureSkip(){lecture=null;renderAll();}
+function maybeAutoLecture(){if(!S().free||screen!=='game'||lecture||!nb.auto)return;const q=LESSONS.filter(id=>!nb.heard.includes(id));nb.auto=false;if(q.length)lecture={queue:q,i:0,pullAfter:false};}
+function resetNotes(){stage.querySelectorAll('.note').forEach(el=>el.remove());nb={heard:[...PRIOR],out:{},auto:true};prevV={};maybeAutoLecture();renderAll();}
+
+stage.addEventListener('pointerdown',e=>{if(skinId==='arch'||!S().free)return;if(noteDown(e))e.stopPropagation();},true);
+stage.addEventListener('pointermove',noteMove);stage.addEventListener('pointerup',noteUp);stage.addEventListener('pointercancel',noteUp);
+stage.addEventListener('dblclick',e=>{const n=e.target.closest('.note');if(n)fileNote(n.dataset.note);});
+stage.addEventListener('mouseover',e=>{const n=e.target.closest('.note'),id=n?n.dataset.note:null;if(id===hoverGoal)return;stage.querySelectorAll('.note.hot').forEach(x=>x.classList.remove('hot'));hoverGoal=id;if(n)n.classList.add('hot');if(svg&&S().free)svg.querySelector('#lyNote').innerHTML=notesSVG(S().pal);});
 
 /* ---------- 外框：介面切換與縮放 ---------- */
 const LABELS={arch:'架構',...Object.fromEntries(Object.entries(SKINS).map(([k,v])=>[k,v.label]))};
