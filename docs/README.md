@@ -10,7 +10,7 @@
 | 開始任何實作前 | [design/01-overview.md](design/01-overview.md)、[design/11-decisions.md](design/11-decisions.md) | [tech-stack.md](tech-stack.md) |
 | 挑下一個任務 | [TODO.md](TODO.md) | 任務列出的參考檔 |
 | 建專案骨架、資料夾結構 | [design/04-architecture.md](design/04-architecture.md) | [tech-stack.md](tech-stack.md) |
-| 做畫面（S01–S14） | [design/02-screens.md](design/02-screens.md) | [design/03-gameplay.md](design/03-gameplay.md)、[design/09-i18n.md](design/09-i18n.md) |
+| 做畫面（S01–S14） | [design/02-screens.md](design/02-screens.md) | [design/12-pending-ui.md](design/12-pending-ui.md)（草稿介面）、[design/03-gameplay.md](design/03-gameplay.md)、[design/09-i18n.md](design/09-i18n.md) |
 | 做關卡內操作（拖曳、上一步、送審、筆記、小抄） | [design/03-gameplay.md](design/03-gameplay.md) | [design/02-screens.md](design/02-screens.md) |
 | 定義或修改 JSON 資料、schema | [design/05-data-schema.md](design/05-data-schema.md) | [design/06-rules-engine.md](design/06-rules-engine.md) |
 | 寫或擴充風水判定 | [design/06-rules-engine.md](design/06-rules-engine.md) | [game-architecture.md](game-architecture.md)（原型的 9 條規則判定細節） |
@@ -34,6 +34,7 @@
 | [design/09-i18n.md](design/09-i18n.md) | 字串 key、文字總表、字型、版面 |
 | [design/10-rendering-and-art.md](design/10-rendering-and-art.md) | 解析度、美術出圖規範、資源匯入流程、跨平台預留 |
 | [design/11-decisions.md](design/11-decisions.md) | 已決定事項與待決事項（決策紀錄） |
+| [design/12-pending-ui.md](design/12-pending-ui.md) | 設計圖沒畫的介面草稿：旋轉、門窗模式、送審結果、確認彈窗 |
 | [TODO.md](TODO.md) | 依里程碑排序的待完成清單，每項附參考檔 |
 | [tech-stack.md](tech-stack.md) | 正式版技術清單 |
 | [game-architecture.md](game-architecture.md) | 第二關原型（`index.html`）的架構萃取，作為判定邏輯的參考 |

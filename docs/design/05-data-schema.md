@@ -101,7 +101,7 @@ schemas/              每種資料的 JSON Schema（由 src/data/schemas 的 zod
              { "furniture": "plant_small", "optional": true } ],
   "rules": ["beam", "water_fire", "stove_entry", "bed_door", "sofa", "wealth", "bed_window", "mirror", "desk_backdoor"],
   "checkpoints": [
-    { "id": "bed",   "label": "checkpoint.bed",   "focus": "bed_double", "rules": ["bed_window", "beam", "bed_door"] },
+    { "id": "bed",   "label": "checkpoint.bed",   "focus": "bed_double", "rules": ["bed_window", "bed_door"] },
     { "id": "stove", "label": "checkpoint.stove", "focus": "stove",      "rules": ["stove_entry", "water_fire"] }
   ],
   "requireAccess": true,
