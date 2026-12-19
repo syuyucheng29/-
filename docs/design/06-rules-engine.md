@@ -17,7 +17,7 @@ interface RuleResult {
 type CheckFn = (board: BoardIndex, params: unknown) => RuleResult;
 ```
 
-4. 狀態層把結果送到老師提點列（即時）；送審時再加擺放合法性、動線、家具卡檢查，全部通過即過關。
+4. 狀態層把結果依 `checkpoints` 彙整後送到老師提點列（即時）；送審時再加擺放合法性、動線、家具卡檢查，全部通過即過關。
 
 ## 判定元件
 
@@ -38,21 +38,21 @@ type CheckFn = (board: BoardIndex, params: unknown) => RuleResult;
 
 ## 第二關的 9 條規則
 
-判定以原型為準（細節見 [../game-architecture.md](../game-architecture.md)），提點列標籤用設計圖的短名：
+判定以原型為準（細節見 [../game-architecture.md](../game-architecture.md)）。
 
-| 規則 id | 原型名稱 | 提點列標籤 | 元件 |
-| --- | --- | --- | --- |
-| `beam` | 橫樑壓頂 | 橫樑 | `notUnder` |
-| `water_fire` | 水火相沖 | 水火 | `notAdjacent` |
-| `stove_entry` | 開門見灶 | 灶位 | `notInSight` |
-| `bed_door` | 門沖床 | 房門 | `notInSight` |
-| `sofa` | 沙發無靠 | 沙發 | `backAgainstWall` |
-| `wealth` | 財位空虛 | 財位 | `placeAt` |
-| `bed_window` | 床頭無靠 | 床頭 | `backAgainstWall` |
-| `mirror` | 鏡子照床 | 鏡子 | `notInSight` |
-| `desk_backdoor` | 背門而坐 | 座向 | `facing` |
+| 規則 id | 原型名稱 | 元件 |
+| --- | --- | --- |
+| `beam` | 橫樑壓頂 | `notUnder` |
+| `water_fire` | 水火相沖 | `notAdjacent` |
+| `stove_entry` | 開門見灶 | `notInSight` |
+| `bed_door` | 門沖床 | `notInSight` |
+| `sofa` | 沙發無靠 | `backAgainstWall` |
+| `wealth` | 財位空虛 | `placeAt` |
+| `bed_window` | 床頭無靠 | `backAgainstWall` |
+| `mirror` | 鏡子照床 | `notInSight` |
+| `desk_backdoor` | 背門而坐 | `facing` |
 
-「灶位、房門、座向」三個標籤的對應是推定的，實作前向企劃確認一次。
+老師提點列不是一條規則一個標籤，而是「卡關點」：每個標籤（設計圖上的橫樑、水火、灶位、房門、沙發、財位、床頭、鏡子、座向）是關卡資料 `checkpoints` 裡的一組規則，可能包含多條。卡關點的凶吉 = 其規則全部通過才吉；回傳時保留每條規則的 `RuleResult`，讓點標籤時能翻到第一條犯錯的規則。第二關各標籤包含哪些規則，建資料時與企劃一起訂。
 
 ## 新增規則
 

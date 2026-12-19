@@ -59,7 +59,6 @@ schemas/              每種資料的 JSON Schema（由 src/data/schemas 的 zod
 {
   "id": "water_fire",
   "room": "kitchen",
-  "label": "rule.water_fire.label",
   "bad":  { "name": "rule.water_fire.bad",  "omen": "rule.water_fire.bad_omen" },
   "good": { "name": "rule.water_fire.good", "omen": "rule.water_fire.good_omen" },
   "check": { "type": "notAdjacent", "a": { "tag": "fire" }, "b": { "tag": "water" }, "diagonalOk": true },
@@ -72,7 +71,6 @@ schemas/              每種資料的 JSON Schema（由 src/data/schemas 的 zod
 }
 ```
 
-- `label` 是老師提點列的短標籤（設計圖用語，如「水火」「灶位」「座向」）。
 - `check.type` 對應一個判定元件，其餘欄位是參數。
 - 老師提點列、學徒筆記、桌面小抄、送審結果都讀同一筆規則資料。
 
@@ -102,6 +100,10 @@ schemas/              每種資料的 JSON Schema（由 src/data/schemas 的 zod
              { "furniture": "wardrobe" },
              { "furniture": "plant_small", "optional": true } ],
   "rules": ["beam", "water_fire", "stove_entry", "bed_door", "sofa", "wealth", "bed_window", "mirror", "desk_backdoor"],
+  "checkpoints": [
+    { "id": "bed",   "label": "checkpoint.bed",   "focus": "bed_double", "rules": ["bed_window", "beam", "bed_door"] },
+    { "id": "stove", "label": "checkpoint.stove", "focus": "stove",      "rules": ["stove_entry", "water_fire"] }
+  ],
   "requireAccess": true,
   "solution": [ { "furniture": "bed_double", "x": 8, "y": 1, "r": 0 } ]
 }
@@ -113,6 +115,7 @@ schemas/              每種資料的 JSON Schema（由 src/data/schemas 的 zod
 | `doors`、`windows` | 位於格子邊上；`movable` 決定門窗模式能否移動；大門 `entry` 固定 |
 | `fixed` | 不可移動的家具 |
 | `tray` | 可移動的家具；有 `start` 的開局就在圖上，沒有的放家具卡；`optional: true` 的不必放入即可過關 |
+| `checkpoints` | 老師提點列的標籤：每個卡關點有短標籤、可選的焦點家具 `focus`、包含的規則（依顯示優先順序）。每條 `rules` 至少屬於一個卡關點（見 03） |
 | `solution` | 參考解；驗證時必須能過關 |
 | `version` | 資料格式版本；升級時由 `src/data/migrations` 轉換舊關卡（含玩家關卡） |
 
